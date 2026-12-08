@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-104014-DA68-LuczakPolcynReiherConjecture53FiniteD3D4Separation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $k$, a graph $G$ has property $\\mathcal{D}_k$ if, for every integer $m$ with $1\\le m\\le k$ and every sequence $x_1,\\ldots,x_{3m}$ of vertices of $G$, there is a vertex $y\\in V(G)$ such that\n$$\n\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.\n$$\nThe sequence may repeat vertices, and each occurrence of a neighbor counts by its position.\n\nThere exists a finite maximal triangle-free graph $G$ that satisfies $\\mathcal{D}_3$ and fails $\\mathcal{D}_4$.",
+          "title": "Łuczak–Polcyn–Reiher Conjecture 5.3 on separating D₃ and D₄ in finite maximal triangle-free graphs",
+          "value": "This conjecture asks whether the implication from $\\mathcal{D}_4$ to $\\mathcal{D}_3$ is strict among finite maximal triangle-free graphs. A witness shows that $\\mathcal{D}_3$ cannot replace $\\mathcal{D}_4$ in the characterization of Theorem 1.2 by blow-ups of Andrásfai and Vega graphs."
+        },
+        "zh": {
+          "statement": "设 $k$ 为正整数。若对每个满足 $1\\le m\\le k$ 的整数 $m$，以及每个由图 $G$ 的顶点组成的序列 $x_1,\\ldots,x_{3m}$，都存在顶点 $y\\in V(G)$ 使得\n$$\n\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.\n$$\n则称 $G$ 具有性质 $\\mathcal{D}_k$。序列中的顶点允许重复，同一个邻点的每次出现都按位置计数。\n\n存在有限极大无三角图 $G$，使得 $G$ 满足 $\\mathcal{D}_3$ 且不满足 $\\mathcal{D}_4$。",
+          "title": "Łuczak–Polcyn–Reiher 猜想 5.3（有限极大无三角图上的 D₃ 与 D₄）",
+          "value": "此猜想询问，在有限极大无三角图中，$\\mathcal{D}_4$ 是否严格强于 $\\mathcal{D}_3$。一个见证即可表明，定理 1.2 用 Andrásfai 图和 Vega 图的吹胀刻画这类图时，不能将条件 $\\mathcal{D}_4$ 降为 $\\mathcal{D}_3$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tomasz Łuczak",
+          "Joanna Polcyn",
+          "Christian Reiher"
+        ],
+        "locator": "§5.1 (Finite graphs), Conjecture 5.3, printed p. 37 (PDF p. 37).",
+        "path": "README.md",
+        "prior_credit": "Łuczak, Polcyn and Reiher pose the finite conjecture in §5.1. Their Theorem 5.8 gives an infinite example using Henson’s graph. The TrureTuring theorem D5.S3.Combinatorics.Graph.Saturation.ClebschSequenceSeparation.luczak_polcyn_reiher_conjecture_5_3 at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 gives a finite example using the 16-vertex Clebsch graph and proves the conjecture.",
+        "revision": "3792db8b5fdaf92e7b6a3c379e50d4461fdbc549",
+        "sha256": "b202f602be686e55c49837857ce822a28310a894507ea2d9aada6b61155f794d"
+      },
+      "state": "preparing",
+      "target_digest": "b8cb88909d2502333a9fa143f978731003e71a7878c3c51c8280956c0ac46e2c"
+    }
+  }
 }
