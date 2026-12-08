@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The test starts at m = 1 and includes m = k.",
+      "clause": "repeated-vertex-sequences",
+      "conclusion": "Each eligible sequence must meet the common-neighbor threshold in the following clause.",
+      "definitions": "A function on the finite position set is a sequence. Its values need not be distinct.",
+      "dependencies": "Lean natural numbers and finite index types.",
+      "hypotheses": "The two inequalities encode 1 ≤ m ≤ k from Definition 1.1.",
+      "nonvacuity": "Constant sequences are included on every nonempty vertex set, along with sequences with arbitrary multiplicities.",
+      "quantifiers": "For each natural number m in [1,k], the clause ranges over all functions Fin (3 * m) → V.",
+      "scope_and_credit": "Łuczak, Polcyn and Reiher, Definition 1.1, arXiv:2406.10745v1, printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each occurrence of a repeated neighbor counts once at its own index.",
+      "clause": "neighbor-count",
+      "conclusion": "The filtered cardinality is at least m+1, inclusive.",
+      "definitions": "Finset.univ.filter retains every position adjacent to y. Adj is symmetric, so Adj y (x i) represents x_i y ∈ E(G).",
+      "dependencies": "Mathlib SimpleGraph.Adj, Lean Finset.filter and Finset.card. The local classical decision procedure imposes no computability hypothesis.",
+      "hypotheses": "Use the position type and size from the preceding clause.",
+      "nonvacuity": "At m = 1 the threshold is two out of three positions, including on sequences with repeats.",
+      "quantifiers": "For each admissible sequence x there must exist a vertex y in the same carrier V.",
+      "scope_and_credit": "The count and threshold are from Definition 1.1 on printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty carriers are ruled out by the final negated D₄ clause because all positive-length sequence tests are then vacuous. Finite graphs can be relabelled on Fin n.",
+      "clause": "finite-maximal-triangle-free",
+      "conclusion": "Every triangle-free supergraph by edge inclusion has the same edges, equivalent to creating a triangle on adding any missing edge.",
+      "definitions": "SimpleGraph is undirected and loopless. CliqueFree 3 excludes triangles and Maximal uses edge inclusion.",
+      "dependencies": "Mathlib SimpleGraph.CliqueFree and Maximal. The latter's edge inclusion expansion was checked independently in Lean.",
+      "hypotheses": "Finite V and maximal triangle-freeness apply to the graph used for both sequence properties.",
+      "nonvacuity": "The pinned TrureTuring proof supplies a graph on Fin 16.",
+      "quantifiers": "One existential finite carrier and one simple graph on it. Maximality ranges over graphs on that same carrier.",
+      "scope_and_credit": "Conjecture 5.3, §5.1, printed page 37. Theorem 5.8 supplies the infinite analogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because the witness satisfies D₃, a violating D₄ sequence must be at m = 4 and thus has length twelve.",
+      "clause": "finite-d3-d4-separation",
+      "conclusion": "The frozen proposition asks for a witness showing the strictness of D₄ implying D₃.",
+      "definitions": "Both predicates use the full definition verified above, with k fixed to 3 and 4.",
+      "dependencies": "The target defines Dₖ locally. The separately pinned Lean theorem instantiates the existential target on Fin 16.",
+      "hypotheses": "The graph has the finite maximal triangle-free conditions in the preceding clause.",
+      "nonvacuity": "In the fixed proof, vertices 4 through 15 form a twelve-position sequence with at most four adjacent positions at every vertex.",
+      "quantifiers": "The same existential graph G must satisfy D₃ and fail D₄.",
+      "scope_and_credit": "Conjecture 5.3 was posed by Tomasz Łuczak, Joanna Polcyn and Christian Reiher in 2024. The finite formal witness is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23efbd4ac54ef221d011de1bfc2012b7c406237186248e609c110b8d9298bd12",
+  "repository": "lean4human/L4H-20261208-104014-DA68-LuczakPolcynReiherConjecture53FiniteD3D4Separation",
+  "reviewer_operation": "site-review-PS56uTb9KBUafeCG1cnk7tJTWWWA_sdt4SuJ7VY0YZ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements and the registered Lean source capture every part of Conjecture 5.3 and Definition 1.1. They agree on the existential finite graph, edge maximality on its given carrier, both bounds on m, arbitrary sequences with repeated vertices, position counts, the inclusive m+1 threshold, and opposite D₃ and D₄ assertions for the single graph. The source credit and separate finite proof credit agree with the pinned preprint and TrureTuring declaration.",
+  "source_digest": "b202f602be686e55c49837857ce822a28310a894507ea2d9aada6b61155f794d",
+  "target_id": "proposition"
+}

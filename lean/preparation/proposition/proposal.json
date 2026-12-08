@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sequence may repeat vertices, and each occurrence of a neighbor counts by its position.",
+      "id": "repeated-vertex-sequences",
+      "lean_fragment": "∀ m : ℕ, 1 ≤ m → m ≤ k → ∀ x : Fin (3 * m) → V,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.",
+      "id": "neighbor-count",
+      "lean_fragment": "∃ y : V, m + 1 ≤ (Finset.univ.filter fun i => G.Adj y (x i)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists a finite maximal triangle-free graph",
+      "id": "finite-maximal-triangle-free",
+      "lean_fragment": "∃ (V : Type) (G : SimpleGraph V),\n    Finite V ∧ Maximal (fun H : SimpleGraph V => H.CliqueFree 3) G ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that satisfies $\\mathcal{D}_3$ and fails $\\mathcal{D}_4$.",
+      "id": "finite-d3-d4-separation",
+      "lean_fragment": "luczakPolcynReiherHasD G 3 ∧ ¬ luczakPolcynReiherHasD G 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3792db8b5fdaf92e7b6a3c379e50d4461fdbc549",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the entire finite existence claim. The independently checked TrureTuring proof uses the 16-vertex Clebsch graph to realize the strict implication.",
+      "credit": "Tomasz Łuczak, Joanna Polcyn and Christian Reiher posed Conjecture 5.3 in Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, §5.1. Their Theorem 5.8 proves the infinite analogue for Henson’s graph. The finite Lean witness is from the separately cited TrureTuring theorem.",
+      "motivation": "Theorem 1.2 characterizes finite maximal triangle-free graphs with D₄ as blow-ups of Andrásfai or Vega graphs. Conjecture 5.3 asks whether weakening D₄ to D₃ enlarges the class.",
+      "statement": "For a positive integer $k$, a graph $G$ has property $\\mathcal{D}_k$ if, for every integer $m$ with $1\\le m\\le k$ and every sequence $x_1,\\ldots,x_{3m}$ of vertices of $G$, there is a vertex $y\\in V(G)$ such that\n$$\n\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.\n$$\nThe sequence may repeat vertices, and each occurrence of a neighbor counts by its position.\n\nThere exists a finite maximal triangle-free graph $G$ that satisfies $\\mathcal{D}_3$ and fails $\\mathcal{D}_4$.",
+      "title": "Łuczak–Polcyn–Reiher Conjecture 5.3 on separating D₃ and D₄ in finite maximal triangle-free graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述了完整的有限图存在命题。经独立编译核对，TrureTuring 用 16 个顶点的 Clebsch 图给出严格分离的见证。",
+      "credit": "Tomasz Łuczak、Joanna Polcyn、Christian Reiher 在《Strong Brandt–Thomassé Theorems》arXiv:2406.10745v1 第 5.1 节提出猜想 5.3。原文定理 5.8 证明 Henson 图上的无限版本。有限 Lean 见证来自引文所列的 TrureTuring 定理。",
+      "motivation": "定理 1.2 把满足 D₄ 的有限极大无三角图刻画为 Andrásfai 图或 Vega 图的吹胀。猜想 5.3 询问将条件放宽到 D₃ 后，所刻画的图类是否扩大。",
+      "statement": "设 $k$ 为正整数。若对每个满足 $1\\le m\\le k$ 的整数 $m$，以及每个由图 $G$ 的顶点组成的序列 $x_1,\\ldots,x_{3m}$，都存在顶点 $y\\in V(G)$ 使得\n$$\n\\bigl|\\{i\\in\\{1,\\ldots,3m\\}: x_i y\\in E(G)\\}\\bigr|\\ge m+1.\n$$\n则称 $G$ 具有性质 $\\mathcal{D}_k$。序列中的顶点允许重复，同一个邻点的每次出现都按位置计数。\n\n存在有限极大无三角图 $G$，使得 $G$ 满足 $\\mathcal{D}_3$ 且不满足 $\\mathcal{D}_4$。",
+      "title": "Łuczak–Polcyn–Reiher 猜想 5.3（有限极大无三角图上的 D₃ 与 D₄）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-104014-DA68-LuczakPolcynReiherConjecture53FiniteD3D4Separation",
+  "review_scope": {
+    "boundary_cases": "Sequence indices include m=k and exclude m=0. A repeated vertex is counted at each qualifying position. Since D₄ is automatic on an empty carrier, an empty graph cannot witness the conjunction.",
+    "correspondence": {
+      "conclusion": "There exists one such graph satisfying D₃ and failing D₄.",
+      "correspondence": "Finite V, SimpleGraph V and Maximal (fun H => H.CliqueFree 3) capture the graph class. Functions out of Fin (3*m) allow repeats. Filtering those positions counts adjacent occurrences, and the final conjunction applies both predicates to the same graph.",
+      "definitions": "Finite loopless undirected graphs, edge-maximal triangle-freeness, and the position-counting definition of Dₖ.",
+      "hypotheses": "The witness graph is finite and maximal triangle-free on its fixed vertex set. The sequence tests quantify over all m in [1,k] and all length-3m sequences.",
+      "reviewer": "site-review-PS56uTb9KBUafeCG1cnk7tJTWWWA_sdt4SuJ7VY0YZ8",
+      "scope": "The statement is the entire finite existence conjecture. Fin 16 is the witness in the separate proof. The source treats infinite separation in Theorem 5.8.",
+      "source_statement": "Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, Conjecture 5.3 on printed page 37 and Definition 1.1 on printed page 3."
+    },
+    "dependencies": "The frozen file imports Mathlib.Combinatorics.SimpleGraph.Clique and defines the sequence property itself. The separate proof imports the fixed TrureTuring ClebschSequenceSeparation module and was compiled against this exact target with Lean 4.35.0.",
+    "domains": "The vertex carrier is a finite Lean Type. Every finite simple graph admits a finite labeling in this universe. Sequence positions and counts are natural numbers.",
+    "nonvacuity": "The fixed 16-vertex Clebsch graph supplies a finite witness satisfying all conditions. Its twelve positions at m=4 witness failure of D₄.",
+    "preparer": "site-publication-3792db8b5fdaf92e7b6a3c379e50d4461fdbc549",
+    "reviewer": "site-review-PS56uTb9KBUafeCG1cnk7tJTWWWA_sdt4SuJ7VY0YZ8",
+    "source_sha256": "b202f602be686e55c49837857ce822a28310a894507ea2d9aada6b61155f794d",
+    "target_digest": "b8cb88909d2502333a9fa143f978731003e71a7878c3c51c8280956c0ac46e2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomasz Łuczak",
+      "Joanna Polcyn",
+      "Christian Reiher"
+    ],
+    "locator": "§5.1 (Finite graphs), Conjecture 5.3, printed p. 37 (PDF p. 37).",
+    "path": "README.md",
+    "prior_credit": "Łuczak, Polcyn and Reiher pose the finite conjecture in §5.1. Their Theorem 5.8 gives an infinite example using Henson’s graph. The TrureTuring theorem D5.S3.Combinatorics.Graph.Saturation.ClebschSequenceSeparation.luczak_polcyn_reiher_conjecture_5_3 at commit 319003fd4fb142c40fd66dcc33ac1295944461b1 gives a finite example using the 16-vertex Clebsch graph and proves the conjecture.",
+    "revision": "3792db8b5fdaf92e7b6a3c379e50d4461fdbc549",
+    "sha256": "b202f602be686e55c49837857ce822a28310a894507ea2d9aada6b61155f794d"
+  },
+  "source_digest": "b202f602be686e55c49837857ce822a28310a894507ea2d9aada6b61155f794d",
+  "sources": {
+    "README.md": {
+      "sha256": "b202f602be686e55c49837857ce822a28310a894507ea2d9aada6b61155f794d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\n\n/-- Definition 1.1 of Łuczak, Polcyn and Reiher. The count is of sequence positions. -/\ndef luczakPolcynReiherHasD {V : Type} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  letI : DecidableRel G.Adj := Classical.decRel G.Adj\n  ∀ m : ℕ, 1 ≤ m → m ≤ k → ∀ x : Fin (3 * m) → V,\n    ∃ y : V, m + 1 ≤ (Finset.univ.filter fun i => G.Adj y (x i)).card\n\n/-- Conjecture 5.3 from Strong Brandt–Thomassé Theorems. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (V : Type) (G : SimpleGraph V),\n    Finite V ∧ Maximal (fun H : SimpleGraph V => H.CliqueFree 3) G ∧\n      luczakPolcynReiherHasD G 3 ∧ ¬ luczakPolcynReiherHasD G 4\n",
+    "state": "preparing",
+    "target_digest": "b8cb88909d2502333a9fa143f978731003e71a7878c3c51c8280956c0ac46e2c"
+  },
+  "target_id": "proposition"
+}
