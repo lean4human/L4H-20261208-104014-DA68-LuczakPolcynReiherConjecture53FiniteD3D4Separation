@@ -24,6 +24,30 @@
           "value": "此猜想询问，在有限极大无三角图中，$\\mathcal{D}_4$ 是否严格强于 $\\mathcal{D}_3$。一个见证即可表明，定理 1.2 用 Andrásfai 图和 Vega 图的吹胀刻画这类图时，不能将条件 $\\mathcal{D}_4$ 降为 $\\mathcal{D}_3$。"
         }
       },
+      "review": {
+        "boundary_cases": "Sequence indices include m=k and exclude m=0. A repeated vertex is counted at each qualifying position. Since D₄ is automatic on an empty carrier, an empty graph cannot witness the conjunction.",
+        "correspondence": {
+          "conclusion": "There exists one such graph satisfying D₃ and failing D₄.",
+          "correspondence": "Finite V, SimpleGraph V and Maximal (fun H => H.CliqueFree 3) capture the graph class. Functions out of Fin (3*m) allow repeats. Filtering those positions counts adjacent occurrences, and the final conjunction applies both predicates to the same graph.",
+          "definitions": "Finite loopless undirected graphs, edge-maximal triangle-freeness, and the position-counting definition of Dₖ.",
+          "hypotheses": "The witness graph is finite and maximal triangle-free on its fixed vertex set. The sequence tests quantify over all m in [1,k] and all length-3m sequences.",
+          "reviewer": "site-review-PS56uTb9KBUafeCG1cnk7tJTWWWA_sdt4SuJ7VY0YZ8",
+          "scope": "The statement is the entire finite existence conjecture. Fin 16 is the witness in the separate proof. The source treats infinite separation in Theorem 5.8.",
+          "source_statement": "Strong Brandt–Thomassé Theorems, arXiv:2406.10745v1, Conjecture 5.3 on printed page 37 and Definition 1.1 on printed page 3."
+        },
+        "dependencies": "The frozen file imports Mathlib.Combinatorics.SimpleGraph.Clique and defines the sequence property itself. The separate proof imports the fixed TrureTuring ClebschSequenceSeparation module and was compiled against this exact target with Lean 4.35.0.",
+        "domains": "The vertex carrier is a finite Lean Type. Every finite simple graph admits a finite labeling in this universe. Sequence positions and counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "61de889238c1916afd75fcdeae56b6b76d4ae25c5d4766e4c314c47f4839daa7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "23efbd4ac54ef221d011de1bfc2012b7c406237186248e609c110b8d9298bd12"
+        },
+        "nonvacuity": "The fixed 16-vertex Clebsch graph supplies a finite witness satisfying all conditions. Its twelve positions at m=4 witness failure of D₄.",
+        "preparer": "site-publication-3792db8b5fdaf92e7b6a3c379e50d4461fdbc549",
+        "reviewer": "site-review-PS56uTb9KBUafeCG1cnk7tJTWWWA_sdt4SuJ7VY0YZ8",
+        "source_sha256": "b202f602be686e55c49837857ce822a28310a894507ea2d9aada6b61155f794d",
+        "target_digest": "b8cb88909d2502333a9fa143f978731003e71a7878c3c51c8280956c0ac46e2c"
+      },
       "source": {
         "authors": [
           "Tomasz Łuczak",
@@ -36,7 +60,7 @@
         "revision": "3792db8b5fdaf92e7b6a3c379e50d4461fdbc549",
         "sha256": "b202f602be686e55c49837857ce822a28310a894507ea2d9aada6b61155f794d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b8cb88909d2502333a9fa143f978731003e71a7878c3c51c8280956c0ac46e2c"
     }
   }
